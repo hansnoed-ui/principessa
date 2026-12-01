@@ -661,7 +661,8 @@ function bild(nowMs) {
   const b2 = box2ImFenster(), figH2 = figH * 1.0;
   if (P2.modus === 'drin') {
     P2.klopf += dt;
-    if (b2.unten < 0) { P2.modus = 'aus'; P2.t = 99; P2.plopped = true; P2.sofort = true; P2.gelandet = false; }
+    // schon vorbeigescrollt: nicht plötzlich fertig dastehen, sondern kurz von oben hereinfliegen
+    if (b2.unten < 0) { P2.modus = 'aus'; P2.t = T.plopp; P2.plopped = true; P2.gelandet = false; }
     else if ((P2.sicht = fort('verweilen') > .42 ? P2.sicht + dt * (fort('verweilen') > .75 ? ZEITRAFFER : 1) : 0) > 1.4 || (reduziert && fort('verweilen') > .42)) { P2.modus = 'aus'; P2.t = reduziert ? T.flugEnde : 0; P2.plopped = reduziert; P2.gelandet = false; P2.bremse = scrollY; }
   } else if (P2.modus === 'aus') {
     P2.t += dt * (P2.t < T.flugEnde && fort('verweilen') > .75 ? ZEITRAFFER * .5 : 1);
@@ -727,7 +728,7 @@ function bild(nowMs) {
     if (amBoden2) zf = bodenTop + 5;
     let tiefe2 = 1, skal2 = 1, sq2 = 0, verb2 = 0, extra2 = 0, rueckDreh2 = null;
     const start2 = (B2.hoehe * b2.s) / figH2;
-    const sx2 = b2.x + b2.s / 2, sy2 = b2.y + b2.s * (B2.fuss - .1), sz2 = b2.s * .45;
+    const sx2 = b2.x + b2.s / 2, sy2 = Math.max(b2.y + b2.s * (B2.fuss - .1), -figH * .2), sz2 = b2.s * .45;   // von höchstens knapp über dem Rand
     if (P2.sofort) { P2.x = zx; P2.y = zf; P2.z = 0; P2.sofort = false; }
     if (P2.modus === 'aus' && P2.t < T.flugEnde) {
       const u = seg(P2.t, T.plopp, T.flugEnde), e = eio(u);
@@ -768,10 +769,11 @@ function bild(nowMs) {
     const f3 = fort('glitzer');
     if (reduziert) P3.uhr = BAUZEIT + BAU_PAUSE;
     else if (P3.uhr == null) { if (f3 > .42) { P3.uhr = 0; P3.bremseBau = scrollY; } }
-    else if (f3 < -.45) { P3.uhr = null; P3.warZurueck = false; }
+    // einmal begonnen, setzt sie sich fertig zusammen, auch wenn man kurz hochscrollt
     else P3.uhr = Math.min(BAUZEIT + BAU_PAUSE, P3.uhr + dt * (f3 > .75 ? ZEITRAFFER : 1));
     P3.bau = clamp((P3.uhr ?? 0) / BAUZEIT);
-    if (b3.unten < 0) { P3.modus = 'aus'; P3.t = 99; P3.plopped = true; P3.sofort = true; P3.gelandet = false; P3.uhr = BAUZEIT + BAU_PAUSE; }
+    // schon vorbeigescrollt: nicht plötzlich fertig dastehen, sondern kurz von oben hereinfliegen
+    if (b3.unten < 0) { P3.modus = 'aus'; P3.t = T.plopp; P3.plopped = true; P3.gelandet = false; P3.uhr = BAUZEIT + BAU_PAUSE; }
     else if (P3.uhr >= BAUZEIT + BAU_PAUSE && (!P3.warZurueck || f3 > .45)) { P3.modus = 'aus'; P3.t = reduziert ? T.flugEnde : 0; P3.plopped = reduziert; P3.gelandet = false; P3.bremse = scrollY; }
   } else if (P3.modus === 'aus') {
     P3.t += dt * (P3.t < T.flugEnde && fort('glitzer') > .75 ? ZEITRAFFER * .5 : 1);
@@ -839,7 +841,7 @@ function bild(nowMs) {
     if (amBoden3) zf = bodenTop + 5;
     let tiefe3 = 1, skal3 = 1, sq3 = 0, verb3 = 0, extra3 = 0, rueckDreh3 = null;
     const start3 = (B3.hoehe * b3.s) / figH3;
-    const sx3 = b3.x + b3.s / 2, sy3 = b3.y + b3.s * (B3.fuss - .1), sz3 = b3.s * .45;
+    const sx3 = b3.x + b3.s / 2, sy3 = Math.max(b3.y + b3.s * (B3.fuss - .1), -figH * .2), sz3 = b3.s * .45;   // von höchstens knapp über dem Rand
     if (P3.sofort) { P3.x = zx; P3.y = zf; P3.z = 0; P3.sofort = false; }
     if (P3.modus === 'aus' && P3.t < T.flugEnde) {
       const u = seg(P3.t, T.plopp, T.flugEnde), e = eio(u);
