@@ -5,7 +5,7 @@ import { zeichne, imBild } from './figur.js';
 // Hierhin gehen die Bestellungen (leer: das Mailprogramm öffnet sich ohne Empfänger)
 const AN = '';
 // Ab diesem Tag lassen sich Bestellungen abschicken; vorher kann man alles auswählen und ausfüllen
-const AB = new Date(2026, 11, 4);   // 4. Dezember 2026 (Monate zählen ab 0)
+const AB = new Date(2027, 0, 15);   // 15. Januar 2027 (Monate zählen ab 0)
 
 const karte = document.getElementById('bestellkarte');
 const link = document.querySelector('.bestellen');
@@ -65,7 +65,7 @@ function funkeln(p) {
 }
 // Bis zum Start der Bestellungen zaubert sich beim Klick auf «Bestellung senden» die Meldung auf:
 // Wort für Wort aus Glitzer, an der Stelle des Klicks, und vergeht wieder.
-const MELDUNG = 'Bestellungen ab dem 4. Dezember 2026 möglich';
+const MELDUNG = 'Bestellungen ab dem 15. Januar 2027 möglich';
 const innen = karte.querySelector('.karte-innen');
 let meldung = null, meldungUhr = 0;
 function aufzaubern(x, y) {
