@@ -23,7 +23,7 @@ for (const absatz of document.querySelectorAll('.zauber')) {
   const spans = [...absatz.querySelectorAll('.wort')];
   if (reduziert) { absatz.classList.add('erwacht'); continue; }
 
-  let sichtbar = false, uhr = null, welle = 0, letzte = -Infinity;
+  let sichtbar = false, uhr = null, welle = 0;
   const sterne = () => {
     const box = absatz.getBoundingClientRect(), eltern = absatz.parentElement.getBoundingClientRect();
     spans.forEach((sp, i) => {
@@ -42,7 +42,6 @@ for (const absatz of document.querySelectorAll('.zauber')) {
     });
   };
   const zaubern = () => {
-    letzte = Date.now();
     if (!absatz.classList.contains('erwacht')) absatz.classList.add('erwacht');
     else { absatz.classList.remove('welle-a', 'welle-b'); absatz.classList.add(welle++ % 2 ? 'welle-b' : 'welle-a'); }
     sterne();
@@ -53,8 +52,7 @@ for (const absatz of document.querySelectorAll('.zauber')) {
   if (absatz.dataset.start) { addEventListener(absatz.dataset.start, zaubern, { once: true }); addEventListener(absatz.dataset.start + '-welle', zaubern); continue; }
   new IntersectionObserver(([e]) => {
     sichtbar = e.isIntersecting;
-    // Beim Hin- und Herscrollen nicht jedes Mal neu glitzern: nur wenn die letzte Welle schon länger her ist
-    if (sichtbar && !uhr) { if (Date.now() - letzte >= WELLE_ALLE) zaubern(); uhr = setInterval(() => sichtbar && !document.hidden && zaubern(), WELLE_ALLE); }
+    if (sichtbar && !uhr) { zaubern(); uhr = setInterval(() => sichtbar && !document.hidden && zaubern(), WELLE_ALLE); }
     if (!sichtbar && uhr) { clearInterval(uhr); uhr = null; }
   }, { threshold: .6 }).observe(absatz);
 }
