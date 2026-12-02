@@ -1,0 +1,18 @@
+# Nur für Hostpoint (GitHub Pages liest diese Datei nicht)
+RewriteEngine On
+# principesse.ch immer mit https und ohne www (Testadressen bei Hostpoint bleiben unberührt;
+# /.well-known/ bleibt frei, damit Hostpoint das SSL-Zertifikat holen kann)
+RewriteCond %{REQUEST_URI} !^/\.well-known/
+RewriteCond %{HTTP_HOST} ^www\.principesse\.ch$ [NC]
+RewriteRule ^ https://principesse.ch%{REQUEST_URI} [R=301,L]
+RewriteCond %{REQUEST_URI} !^/\.well-known/
+RewriteCond %{HTTP_HOST} ^principesse\.ch$ [NC]
+RewriteCond %{HTTPS} off
+RewriteRule ^ https://principesse.ch%{REQUEST_URI} [R=301,L]
+Options -Indexes
+# HTML immer frisch, Bilder und Skripte dürfen zwischengespeichert werden (sie tragen ?v=)
+<IfModule mod_headers.c>
+  <FilesMatch "\.html$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+</IfModule>
