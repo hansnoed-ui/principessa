@@ -1,7 +1,7 @@
 <?php
 // Vorlage für die Einstellungen der Bestellabwicklung.
-// Auf Hostpoint als «principesse-config.php» EINE Ebene ÜBER dem Website-Ordner ablegen
-// (also nicht im Web erreichbar) und die Werte ausfüllen. Die echte Datei kommt nie ins Repo.
+// Auf Hostpoint als «principesse-config.php» direkt in den Hauptordner /home/upatokel/ legen
+// (neben «www», also nicht im Web erreichbar) und die Werte ausfüllen. Die echte Datei kommt nie ins Repo.
 return [
   // Wohin die Bestellungen gemeldet werden
   'an'          => 'bestellungen@principesse.ch',

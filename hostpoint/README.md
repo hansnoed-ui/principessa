@@ -1,7 +1,8 @@
 # Principesse auf Hostpoint
 
 Seit Dezember 2026 läuft principesse.ch auf dem Hostpoint-Webspace. GitHub ist nur noch die Ablage:
-Jede Änderung auf `main` wird von `.github/workflows/hostpoint.yml` automatisch per FTP hochgeladen.
+Jede Änderung auf `main` wird von `.github/workflows/hostpoint.yml` automatisch per FTP hochgeladen
+(Zugang `github@upatokel.myhostpoint.ch`, nur Ordner `www/principesse.ch`, Passwort als Secret `FTP_PASSWORD`).
 Geht das einmal nicht, kann man den Inhalt des Repos (ohne `.github`, `hostpoint`, `werkzeug`) auch von Hand per FTP hochladen.
 
 ## Bestellungen
@@ -13,6 +14,6 @@ Geht das einmal nicht, kann man den Inhalt des Repos (ohne `.github`, `hostpoint
 
 ## Einrichten (einmalig)
 
-1. `config.beispiel.php` als `principesse-config.php` EINE Ebene über dem Website-Ordner ablegen (nicht im Web erreichbar). Dort liegt auch die Datenbank.
+1. `config.beispiel.php` als `principesse-config.php` in den Hauptordner `/home/upatokel/` legen (neben `www`, nicht im Web erreichbar). Dort liegt auch die Datenbank.
 2. `https://principesse.ch/bestellung/passwort.php` öffnen, Passwort wählen, Hash in die Einstellungen eintragen. Danach ist die Seite gesperrt.
 3. Die echte `principesse-config.php` und die Datenbank kommen nie ins Repo.

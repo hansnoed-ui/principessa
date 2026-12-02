@@ -1,6 +1,6 @@
 # Lädt die Seite nach jeder Änderung auf main automatisch per FTP zu Hostpoint hoch.
-# Läuft erst, wenn die Zugangsdaten unter Settings > Secrets and variables > Actions eingetragen sind:
-#   FTP_SERVER (z.B. sl123.web.hostpoint.ch), FTP_USERNAME, FTP_PASSWORD, FTP_ORDNER (z.B. www/principesse.ch/)
+# Der FTP-Zugang github@upatokel.myhostpoint.ch darf nur in den Ordner www/principesse.ch.
+# Läuft erst, wenn sein Passwort unter Settings > Secrets and variables > Actions als FTP_PASSWORD eingetragen ist.
 name: Auf Hostpoint hochladen
 on:
   push:
@@ -11,19 +11,19 @@ jobs:
   hochladen:
     runs-on: ubuntu-latest
     env:
-      BEREIT: ${{ secrets.FTP_SERVER != '' }}
+      BEREIT: ${{ secrets.FTP_PASSWORD != '' }}
     steps:
       - if: env.BEREIT != 'true'
-        run: echo "Noch keine Hostpoint-Zugangsdaten eingetragen, nichts hochgeladen."
+        run: echo "Noch kein FTP_PASSWORD eingetragen, nichts hochgeladen."
       - if: env.BEREIT == 'true'
         uses: actions/checkout@v4
       - if: env.BEREIT == 'true'
         uses: SamKirkland/FTP-Deploy-Action@v4.3.5
         with:
-          server: ${{ secrets.FTP_SERVER }}
-          username: ${{ secrets.FTP_USERNAME }}
+          server: sl2544.web.hostpoint.ch
+          username: github@upatokel.myhostpoint.ch
           password: ${{ secrets.FTP_PASSWORD }}
-          server-dir: ${{ secrets.FTP_ORDNER }}
+          server-dir: ./
           protocol: ftps
           exclude: |
             **/.git*
