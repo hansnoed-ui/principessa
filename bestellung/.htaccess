@@ -1,0 +1,5 @@
+# lib.php nur einbinden, nie direkt aufrufen
+<Files "lib.php">
+  Require all denied
+</Files>
+Options -Indexes

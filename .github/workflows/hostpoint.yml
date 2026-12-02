@@ -1,0 +1,36 @@
+# Lädt die Seite nach jeder Änderung auf main automatisch per FTP zu Hostpoint hoch.
+# Läuft erst, wenn die Zugangsdaten unter Settings > Secrets and variables > Actions eingetragen sind:
+#   FTP_SERVER (z.B. sl123.web.hostpoint.ch), FTP_USERNAME, FTP_PASSWORD, FTP_ORDNER (z.B. www/principesse.ch/)
+name: Auf Hostpoint hochladen
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+concurrency: hostpoint
+jobs:
+  hochladen:
+    runs-on: ubuntu-latest
+    env:
+      BEREIT: ${{ secrets.FTP_SERVER != '' }}
+    steps:
+      - if: env.BEREIT != 'true'
+        run: echo "Noch keine Hostpoint-Zugangsdaten eingetragen, nichts hochgeladen."
+      - if: env.BEREIT == 'true'
+        uses: actions/checkout@v4
+      - if: env.BEREIT == 'true'
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          server-dir: ${{ secrets.FTP_ORDNER }}
+          protocol: ftps
+          exclude: |
+            **/.git*
+            **/.git*/**
+            .github/**
+            hostpoint/**
+            werkzeug/**
+            README.md
+            neue-version.sh
+            CNAME

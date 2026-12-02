@@ -2,10 +2,14 @@
 // darunter das Formular. Wer weit genug hinaufscrollt, klappt sie wieder zu.
 import { zeichne, imBild } from './figur.js';
 
-// Hierhin gehen die Bestellungen (leer: das Mailprogramm öffnet sich ohne Empfänger)
-const AN = '';
+// Bestellungen gehen an die Bestellabwicklung auf Hostpoint (bestellung/index.php).
+// Klappt das nicht (z.B. ohne Verbindung), öffnet sich als Ersatz das Mailprogramm an diese Adresse.
+const ZIEL = 'bestellung/';
+const AN = 'bestellungen@principesse.ch';
 // Ab diesem Tag lassen sich Bestellungen abschicken; vorher kann man alles auswählen und ausfüllen
 const AB = new Date(2027, 0, 15);   // 15. Januar 2027 (Monate zählen ab 0)
+// Zum Ausprobieren vor dem Start: Seite mit ?bestelltest öffnen, dann lässt sich schon jetzt bestellen
+const offen = () => new Date() >= AB || new URLSearchParams(location.search).has('bestelltest');
 
 const karte = document.getElementById('bestellkarte');
 const link = document.querySelector('.bestellen');
@@ -69,7 +73,7 @@ const MELDUNG = 'Bestellungen ab dem 15. Januar 2027 möglich';
 const innen = karte.querySelector('.karte-innen');
 let meldung = null, meldungUhr = 0;
 function aufzaubern(x, y) {
-  if (new Date() >= AB) return;
+  if (offen()) return;
   const r = innen.getBoundingClientRect();
   if (x == null) { const b = form.querySelector('.senden').getBoundingClientRect(); x = b.left + b.width / 2; y = b.top; }
   if (!meldung) {
@@ -86,7 +90,7 @@ function aufzaubern(x, y) {
   clearTimeout(meldungUhr); meldungUhr = setTimeout(() => meldung.classList.remove("an"), 6500);
 }
 // Den Hinweis auf das Datum zeigt die Karte oben; die Glitzermeldung kommt nur beim Klick auf «Bestellung senden»
-if (new Date() >= AB) karte.querySelector('.ab-datum')?.remove();
+if (offen()) karte.querySelector('.ab-datum')?.remove();
 
 function zeigen() {
   for (const p of produkte) p.classList.toggle('gewaehlt', p.querySelector('.wahl input').checked);
@@ -119,24 +123,45 @@ zeigen();
 form.addEventListener('submit', e => {
   e.preventDefault();
   // Vor dem Start: nur die Glitzermeldung am Knopf, ohne Fehlermeldungen
-  if (new Date() < AB) { aufzaubern(); return; }
+  if (!offen()) { aufzaubern(); return; }
   const hinweis = form.querySelector('.hinweis-fehler');
   const gewaehlt = produkte.filter(p => p.querySelector('.wahl input').checked);
   if (!gewaehlt.length) { hinweis.textContent = 'Bitte wähle mindestens etwas aus: Karten, Tasche oder Shirt.'; hinweis.hidden = false; karte.querySelector('.produkte').scrollIntoView({ behavior: 'smooth', block: 'center' }); return; }
   if (!form.reportValidity()) return;
   hinweis.hidden = true;
   const d = new FormData(form);
-  const zeilen = gewaehlt.map(p => ({
-    karte: `– Karten (Postkarten A6), ${d.get('karte-set')}`,
-    tasche: `– Tasche, ${d.get('tasche-farbe')}, ${d.get('tasche-groesse')}, ${d.get('tasche-anzahl')}, Motiv ${d.get('tasche-motiv')}`,
-    shirt: `– Shirt, ${d.get('shirt-farbe')}, Grösse ${d.get('shirt-groesse')}, Motiv ${d.get('shirt-motiv')}`,
+  const posten = gewaehlt.map(p => ({
+    karte: `Karten (Postkarten A6), ${d.get('karte-set')}`,
+    tasche: `Tasche, ${d.get('tasche-farbe')}, ${d.get('tasche-groesse')}, ${d.get('tasche-anzahl')}, Motiv ${d.get('tasche-motiv')}`,
+    shirt: `Shirt, ${d.get('shirt-farbe')}, Grösse ${d.get('shirt-groesse')}, Motiv ${d.get('shirt-motiv')}`,
   })[p.dataset.id]);
-  const text = [
-    'Liebe Katharina', '',
-    'ich möchte gerne Principesse bestellen:', ...zeilen, '',
-    d.get('wunsch') ? `Wünsche: ${d.get('wunsch')}` : null, d.get('wunsch') ? '' : null,
-    d.get('name'), d.get('strasse'), d.get('ort'), d.get('email'),
-  ].filter(z => z !== null).join('\n');
-  location.href = `mailto:${AN}?subject=${encodeURIComponent('Bestellung Principesse')}&body=${encodeURIComponent(text)}`;
-  form.querySelector('.danke').hidden = false;
+  const danke = form.querySelector('.danke'), knopf = form.querySelector('.senden');
+  const perMail = () => {
+    const text = [
+      'Liebe Katharina', '',
+      'ich möchte gerne Principesse bestellen:', ...posten.map(z => `– ${z}`), '',
+      d.get('wunsch') ? `Wünsche: ${d.get('wunsch')}` : null, d.get('wunsch') ? '' : null,
+      d.get('name'), d.get('strasse'), d.get('ort'), d.get('email'),
+    ].filter(z => z !== null).join('\n');
+    location.href = `mailto:${AN}?subject=${encodeURIComponent('Bestellung Principesse')}&body=${encodeURIComponent(text)}`;
+    danke.textContent = 'Dein Mailprogramm öffnet sich mit der fertigen Bestellung. Du musst sie nur noch abschicken.';
+    danke.hidden = false;
+  };
+  knopf.disabled = true;
+  fetch(ZIEL, {
+    method: 'POST', headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ posten, name: d.get('name'), email: d.get('email'), strasse: d.get('strasse'), ort: d.get('ort'), wunsch: d.get('wunsch'), website: d.get('website') }),
+  })
+    .then(r => r.json().catch(() => ({})).then(j => ({ r, j })))
+    .then(({ r, j }) => {
+      if (r.ok && j.ok) {
+        danke.textContent = `Herzlichen Dank! Deine Bestellung ${String(j.nummer).replace("-", "\u2011")} ist angekommen. Du bekommst gleich eine Bestätigung per Mail.`;
+        danke.hidden = false;
+        form.querySelectorAll('.felder input, .felder textarea').forEach(f => f.value = '');
+      } else if (r.status === 422 || r.status === 429) {
+        hinweis.textContent = j.fehler || 'Das hat nicht geklappt. Bitte versuche es nochmals.'; hinweis.hidden = false;
+      } else perMail();
+    })
+    .catch(perMail)
+    .finally(() => { knopf.disabled = false; });
 });

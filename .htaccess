@@ -1,0 +1,13 @@
+# Nur für Hostpoint (GitHub Pages liest diese Datei nicht)
+RewriteEngine On
+# Immer https und ohne www
+RewriteCond %{HTTPS} off [OR]
+RewriteCond %{HTTP_HOST} ^www\. [NC]
+RewriteRule ^ https://principesse.ch%{REQUEST_URI} [R=301,L]
+Options -Indexes
+# HTML immer frisch, Bilder und Skripte dürfen zwischengespeichert werden (sie tragen ?v=)
+<IfModule mod_headers.c>
+  <FilesMatch "\.html$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+</IfModule>
