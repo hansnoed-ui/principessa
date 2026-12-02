@@ -16,4 +16,7 @@ Geht das einmal nicht, kann man den Inhalt des Repos (ohne `.github`, `hostpoint
 
 1. `config.beispiel.php` als `principesse-config.php` in den Hauptordner `/home/upatokel/` legen (neben `www`, nicht im Web erreichbar). Dort liegt auch die Datenbank.
 2. `https://principesse.ch/bestellung/passwort.php` öffnen, Passwort wählen, Hash in die Einstellungen eintragen. Danach ist die Seite gesperrt.
-3. Die echte `principesse-config.php` und die Datenbank kommen nie ins Repo.
+3. Bei `smtp_passwort` das Passwort des Postfachs katharina.strickler@principesse.ch eintragen. Die Mails gehen über
+   `asmtp.mail.hostpoint.ch` mit Anmeldung hinaus; direkt vom Webserver verschickte principesse.ch-Mails lehnt Hostpoint ab
+   («rejected based on sender policy»). Wird das Postfach-Passwort geändert, muss es auch hier angepasst werden.
+4. Die echte `principesse-config.php` und die Datenbank kommen nie ins Repo.

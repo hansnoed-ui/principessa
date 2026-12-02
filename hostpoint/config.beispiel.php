@@ -14,6 +14,11 @@ return [
   'passwort_hash' => '',
   // Von welchen Seiten Bestellungen angenommen werden
   'erlaubt'     => ['https://principesse.ch', 'https://www.principesse.ch'],
+  // Versand über den Hostpoint-Mailserver mit Anmeldung (sonst lehnt Hostpoint die Mails ab)
+  'smtp_host'     => 'asmtp.mail.hostpoint.ch',
+  'smtp_port'     => 587,
+  'smtp_benutzer' => 'katharina.strickler@principesse.ch',
+  'smtp_passwort' => 'HIER-DAS-POSTFACH-PASSWORT',
   // Bestätigungsmail an die Kundin schicken?
   'bestaetigung' => true,
 ];
