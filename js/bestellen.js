@@ -127,7 +127,7 @@ form.addEventListener('submit', e => {
   hinweis.hidden = true;
   const d = new FormData(form);
   const zeilen = gewaehlt.map(p => ({
-    karte: `– Karten (Postkarten mit Glitzerdruck), ${d.get('karte-set')}`,
+    karte: `– Karten (Postkarten), ${d.get('karte-set')}`,
     tasche: `– Tasche, ${d.get('tasche-farbe')}, ${d.get('tasche-groesse')}, ${d.get('tasche-anzahl')}, Motiv ${d.get('tasche-motiv')}`,
     shirt: `– Shirt, ${d.get('shirt-farbe')}, Grösse ${d.get('shirt-groesse')}, Motiv ${d.get('shirt-motiv')}`,
   })[p.dataset.id]);
