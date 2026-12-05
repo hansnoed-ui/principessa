@@ -9,6 +9,7 @@ Ein One-Pager: Die Principessa löst sich aus ihrem gezeichneten Bild, springt i
 - **Hauptseite** (Wurzel, https://principesse.ch/): Anfang mit einem kleinen Film (Turmzimmer, Aufwachen, Spaziergang), aus dem die Principessa und der Hund mit Krone springen. Bis 8.11.2026 war das die Beta unter `beta/`; `beta/index.html` leitet alte Links hierher weiter.
 - **Alpha** (`alpha/`, https://principesse.ch/alpha/): die frühere Seite mit dem Tablet und dem Stadtbild. Eigene Kopien von `index.html`, `style.css` und `js/`; Bilder (`assets/`) und Three.js (`vendor/`) teilt sie mit der Hauptseite über `../`.
 - `CNAME` (Inhalt `principesse.ch`) nie löschen oder ändern, sonst fällt die Domain weg.
+- `google5f34a117d8e3442e.html` nie löschen: Damit bestätigt Google die Inhaberschaft in der Search Console (Dezember 2026).
 
 ## Aufbau
 
