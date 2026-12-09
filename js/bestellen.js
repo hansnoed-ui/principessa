@@ -100,11 +100,11 @@ function zeigen() {
   // Tasche wächst mit der Grösse
   karte.querySelector('.tasche-koerper').style.transform = wert('tasche-groesse') === 'klein' ? 'translate(18px, 30px) scale(.82)' : '';
   // Shirt: Farbe und Motiv
-  const farben = { Weiss: '#fbf8f3', Rosa: '#f2c4d2', Hellblau: '#b4d2f4', Nachtblau: '#1e1a4c' };
+  const farben = { Weiss: '#fbf8f3', Rosa: '#f2c4d2', Hellblau: '#b4d2f4', Nachtblau: '#1e1a4c', Schwarz: '#1b1a1d' };
   karte.querySelector('.shirt-stoff').setAttribute('fill', farben[wert('shirt-farbe')] || '#fbf8f3');
   karte.querySelectorAll('.motiv').forEach(g => g.style.display = g.dataset.motiv === wert('shirt-motiv') ? '' : 'none');
   // Tasche: Farbe (Stoff, Henkel etwas dunkler) und Motiv
-  const tasche = { Lila: ['#7b4f9e', '#5a3780'], Nachtblau: ['#1e1a4c', '#14112f'], Rosa: ['#f2c4d2', '#d79fb1'], Natur: ['#ece3d0', '#c8b894'] }[wert('tasche-farbe')] || ['#7b4f9e', '#5a3780'];
+  const tasche = { Lila: ['#7b4f9e', '#5a3780'], Nachtblau: ['#1e1a4c', '#14112f'], Rosa: ['#f2c4d2', '#d79fb1'], Natur: ['#ece3d0', '#c8b894'], Schwarz: ['#1b1a1d', '#000000'] }[wert('tasche-farbe')] || ['#7b4f9e', '#5a3780'];
   karte.querySelector('.tasche-stoff').setAttribute('fill', tasche[0]);
   karte.querySelector('.tasche-stoff').setAttribute('stroke', tasche[1]);
   karte.querySelector('.tasche-henkel').setAttribute('stroke', tasche[1]);
