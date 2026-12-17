@@ -216,6 +216,11 @@ html.karte-offen { scroll-snap-type: none; }
 }
 #ankommen { gap: 0; justify-content: flex-start; }   /* kein Rasterabstand: sonst scheint zwischen Wiese und Bestellkarte das Mauve durch */
 #ankommen .boden { margin-top: auto; }
+/* Kontakt ganz unten rechts, immer am Seitenende: auf der Wiese oder unter der offenen Bestellkarte */
+#ankommen { position: relative; }
+#ankommen .infos { position: absolute; right: 5vw; bottom: max(1.2rem, env(safe-area-inset-bottom)); z-index: 3; margin: 0; font-family: var(--sans); font-size: .85rem; letter-spacing: .02em; color: var(--creme); text-align: right; }
+#ankommen .infos a { color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+#ankommen .infos a:hover, #ankommen .infos a:focus-visible { text-decoration-color: var(--gold); outline: none; }
 /* Der Satz steht hoch und breit, damit er in zwei Zeilen passt und die Kronen frei bleiben */
 #ankommen .inhalt { padding: 9vh 6vw 0; max-width: min(100%, 62rem); min-height: calc(var(--vh, 100dvh) - max(34svh, 180px)); }   /* die Wiese bleibt am selben Ort, auch mit offener Karte */
 
